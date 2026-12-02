@@ -6,7 +6,7 @@ Marco: **ISO 9001:2015, ISO 19011:2018 e ISO/IEC 90003:2018**
 Aplicación web de **consulta rápida** que contiene 48 fichas técnicas con los 5 campos: norma/numeral, objetivo de control, evidencia esperada, prueba/técnica recomendada y riesgo asociado. Incluye buscador en tiempo real, índice interactivo de palabras clave y filtro por norma.
 
 ## 🔗 Aplicación desplegada
-**URL:** PEGAR_AQUÍ_LA_URL_DE_LA_APLICACIÓN_WEB
+**URL:** https://script.google.com/macros/s/AKfycbyHjWHEcZNkSEfRPMsRhieCnRuxnYajmBymRPBDKKKrEmTwJAQxqS_pvgrSRk5a0V7RRw/exec
 
 ## Tecnología
 Google Apps Script (servidor) + Google Sheets (base de datos de fichas) + HTML/CSS/JavaScript (interfaz).
