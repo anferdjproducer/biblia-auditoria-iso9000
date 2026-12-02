@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblia de Auditoría – Familia ISO 9000</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --c9001:#1d4ed8; --c9001b:#dbeafe;
+    --c19011:#0f766e; --c19011b:#ccfbf1;
+    --c90003:#7c3aed; --c90003b:#ede9fe;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;padding:22px 0 18px}
+  .brand{display:flex;gap:14px;align-items:center}
+  .logo{background:#fff;color:#1e3a8a;font-weight:800;border-radius:12px;padding:8px 10px;line-height:1.05;text-align:center;font-size:13px}
+  h1{margin:0;font-size:24px}
+  header p{margin:4px 0 0;opacity:.85;font-size:13.5px}
+  .barra{position:sticky;top:0;z-index:10;background:#0f172a;padding:12px 0;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  .search{display:flex;gap:8px}
+  .search input{flex:1;padding:13px 16px;border-radius:10px;border:0;font-size:16px;outline:none}
+  .search input:focus{box-shadow:0 0 0 3px #60a5fa}
+  .search button{border:0;border-radius:10px;padding:0 16px;background:#334155;color:#fff;cursor:pointer;font-size:14px}
+  .search button:hover{background:#475569}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{border:1px solid #475569;background:transparent;color:#e2e8f0;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+  .chip.on{background:#fff;color:#0f172a;border-color:#fff;font-weight:600}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;gap:10px;flex-wrap:wrap}
+  h2{margin:0;font-size:17px}
+  .muted{color:var(--muted);font-size:13px}
+  .nube{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .kwb{border:1px solid transparent;border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;transition:transform .1s}
+  .kwb:hover{transform:translateY(-1px)}
+  .kwb.n9001{background:var(--c9001b);color:var(--c9001)}
+  .kwb.n19011{background:var(--c19011b);color:var(--c19011)}
+  .kwb.n90003{background:var(--c90003b);color:var(--c90003)}
+  .kwb.on{border-color:currentColor;font-weight:700;box-shadow:0 0 0 2px currentColor inset}
+  .leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .leyenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .l9001::before{background:var(--c9001)} .l19011::before{background:var(--c19011)} .l90003::before{background:var(--c90003)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding-bottom:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c9001);border-radius:14px;padding:16px 16px 12px;animation:in .18s ease}
+  .card.n19011{border-top-color:var(--c19011)} .card.n90003{border-top-color:var(--c90003)}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card h3{margin:0 0 2px;font-size:18px}
+  .tags{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+  .campo{margin-top:9px}
+  .lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .campo p{margin:3px 0 0;line-height:1.4}
+  .campo ul{margin:3px 0 0;padding-left:18px;line-height:1.4}
+  .norma{display:inline-block;font-weight:700;color:var(--c9001);background:var(--c9001b);padding:3px 8px;border-radius:6px;margin-top:3px;font-size:13.5px}
+  .n19011 .norma{color:var(--c19011);background:var(--c19011b)} .n90003 .norma{color:var(--c90003);background:var(--c90003b)}
+  .riesgo p{color:#b91c1c}
+  mark{background:#fde047;padding:0 1px;border-radius:2px}
+  .vacio,.cargando{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px 0 28px}
+  @media(max-width:600px){h1{font-size:19px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <div class="logo">ISO<br>9000</div>
+    <div>
+      <h1>Biblia de Auditoría de Sistemas</h1>
+      <p>Familia ISO 9000 · ISO 9001:2015 · ISO 19011:2018 · ISO/IEC 90003:2018 — Grupo 7 · UniSalamanca</p>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap">
+    <div class="search">
+      <input id="q" type="search" autocomplete="off"
+             placeholder="Buscar palabra clave, numeral (ej. 8.5.2), control o concepto…  (atajo: /)">
+      <button id="limpiar" type="button">Limpiar</button>
+    </div>
+    <div id="filtros" class="chips"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="sec-head">
+    <h2>Índice interactivo de palabras clave</h2>
+    <div class="leyenda"><span class="l9001">ISO 9001</span><span class="l19011">ISO 19011</span><span class="l90003">ISO/IEC 90003</span><b id="nkw" class="muted"></b></div>
+  </div>
+  <div id="nube" class="nube"><span class="muted">Cargando…</span></div>
+
+  <div class="sec-head" id="anclaRes">
+    <h2 id="titRes">Fichas técnicas</h2>
+    <span id="conteo" class="muted"></span>
+  </div>
+  <div id="resultados" class="grid"><div class="cargando">Cargando fichas…</div></div>
+</main>
+
+<footer>Herramienta de consulta rápida · Auditoría de Sistemas · Ingeniería de Sistemas · UniSalamanca</footer>
+
+<script>
+  const NORMAS = ['ISO 9001:2015', 'ISO 19011:2018', 'ISO/IEC 90003:2018'];
+  const CLASE = {'ISO 9001:2015':'n9001', 'ISO 19011:2018':'n19011', 'ISO/IEC 90003:2018':'n90003'};
+  let FICHAS = [], filtroNorma = 'Todas', kwActiva = null;
+
+  const $ = id => document.getElementById(id);
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // ---------- Carga de datos ----------
+  function iniciar(datos) {
+    FICHAS = (datos || []).map((f, i) => {
+      const ev = Array.isArray(f.evidencia) ? f.evidencia
+               : String(f.evidencia || '').split(';').map(s => s.trim()).filter(Boolean);
+      const x = Object.assign({}, f, { id: i, ev: ev });
+      x._todo = norm([f.norma, f.numeral, f.titulo, f.keyword, f.tags, f.objetivo, ev.join(' '), f.prueba, f.riesgo].join(' '));
+      x._kw   = norm(f.keyword + ' ' + f.tags);
+      x._num  = norm(f.numeral + ' ' + f.titulo);
+      return x;
+    });
+    pintarFiltros(); pintarNube(); filtrar();
+  }
+
+  function error(e) {
+    $('resultados').innerHTML = '<div class="vacio">No se pudieron cargar las fichas: ' + esc(e && e.message || e) + '</div>';
+  }
+
+  // ---------- Filtros por norma ----------
+  function pintarFiltros() {
+    const opciones = ['Todas'].concat(NORMAS);
+    $('filtros').innerHTML = opciones.map(n => {
+      const total = n === 'Todas' ? FICHAS.length : FICHAS.filter(f => f.norma === n).length;
+      return '<button class="chip' + (n === filtroNorma ? ' on' : '') + '" data-n="' + esc(n) + '">' + esc(n) + ' (' + total + ')</button>';
+    }).join('');
+  }
+
+  // ---------- Índice / nube de palabras clave ----------
+  function pintarNube() {
+    const lista = FICHAS.filter(f => filtroNorma === 'Todas' || f.norma === filtroNorma)
+      .slice().sort((a, b) => a.keyword.localeCompare(b.keyword, 'es'));
+    $('nube').innerHTML = lista.map(f =>
+      '<button class="kwb ' + (CLASE[f.norma] || 'n9001') + (kwActiva === f.id ? ' on' : '') +
+      '" data-i="' + f.id + '" title="' + esc(f.norma + ' · ' + f.numeral) + '">' + esc(f.keyword) + '</button>'
+    ).join('');
+    $('nkw').textContent = lista.length + ' palabras clave';
+  }
+
+  // ---------- Búsqueda en tiempo real ----------
+  function filtrar() {
+    const q = norm($('q').value).trim();
+    const terms = q ? q.split(/\s+/) : [];
+    let res = FICHAS.filter(f => filtroNorma === 'Todas' || f.norma === filtroNorma);
+
+    if (kwActiva !== null) {
+      res = res.filter(f => f.id === kwActiva);
+    } else if (terms.length) {
+      res = res.filter(f => terms.every(t => f._todo.includes(t)))
+        .map(f => ({ f: f, s: terms.reduce((a, t) => a + (f._kw.includes(t) ? 3 : 0) + (f._num.includes(t) ? 2 : 0), 0) }))
+        .sort((a, b) => b.s - a.s)
+        .map(x => x.f);
+    }
+
+    $('titRes').textContent = kwActiva !== null ? 'Ficha seleccionada desde el índice'
+                            : terms.length ? 'Resultados de la búsqueda' : 'Fichas técnicas';
+    $('conteo').textContent = 'Mostrando ' + res.length + ' de ' + FICHAS.length + ' fichas';
+
+    $('resultados').innerHTML = res.length
+      ? res.map(f => tarjeta(f, kwActiva !== null ? [] : terms)).join('')
+      : '<div class="vacio">Sin resultados para "<b>' + esc($('q').value) + '</b>".<br>Pruebe con otra palabra, un numeral (ej. 9.2) o use el índice.</div>';
+  }
+
+  // ---------- Resaltado (ignora tildes) ----------
+  function patron(t) {
+    return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/a/g, '[aáàä]').replace(/e/g, '[eéèë]').replace(/i/g, '[iíìï]')
+      .replace(/o/g, '[oóòö]').replace(/u/g, '[uúùü]').replace(/n/g, '[nñ]');
+  }
+  function hl(texto, terms) {
+    texto = String(texto || '');
+    if (!terms.length) return esc(texto);
+    const re = new RegExp('(' + terms.map(patron).join('|') + ')', 'gi');
+    let out = '', ultimo = 0, m;
+    while ((m = re.exec(texto))) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      out += esc(texto.slice(ultimo, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+      ultimo = m.index + m[0].length;
+    }
+    return out + esc(texto.slice(ultimo));
+  }
+
+  // ---------- Ficha técnica (5 campos) ----------
+  function tarjeta(f, terms) {
+    const h = t => hl(t, terms);
+    return '<article class="card ' + (CLASE[f.norma] || 'n9001') + '">' +
+      '<h3>🔑 ' + h(f.keyword) + '</h3>' +
+      (f.tags ? '<div class="tags">' + h(f.tags) + '</div>' : '') +
+      '<div class="campo"><div class="lbl">1. Norma / Numeral / Apartado</div>' +
+        '<span class="norma">' + h(f.norma) + ' · ' + h(f.numeral) + '</span><p>' + h(f.titulo) + '</p></div>' +
+      '<div class="campo"><div class="lbl">2. Objetivo de control</div><p>' + h(f.objetivo) + '</p></div>' +
+      '<div class="campo"><div class="lbl">3. Evidencia esperada</div><ul>' + f.ev.map(e => '<li>' + h(e) + '</li>').join('') + '</ul></div>' +
+      '<div class="campo"><div class="lbl">4. Prueba / Técnica recomendada</div><p>' + h(f.prueba) + '</p></div>' +
+      '<div class="campo riesgo"><div class="lbl">5. Riesgo asociado</div><p>' + h(f.riesgo) + '</p></div>' +
+    '</article>';
+  }
+
+  // ---------- Eventos ----------
+  $('q').addEventListener('input', () => { kwActiva = null; pintarNube(); filtrar(); });
+  $('limpiar').addEventListener('click', () => { $('q').value = ''; kwActiva = null; pintarNube(); filtrar(); $('q').focus(); });
+  $('filtros').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filtroNorma = b.dataset.n; kwActiva = null;
+    pintarFiltros(); pintarNube(); filtrar();
+  });
+  $('nube').addEventListener('click', e => {
+    const b = e.target.closest('.kwb'); if (!b) return;
+    const id = Number(b.dataset.i);
+    if (kwActiva === id) { kwActiva = null; $('q').value = ''; }
+    else { kwActiva = id; $('q').value = FICHAS[id].keyword; }
+    pintarNube(); filtrar();
+    $('anclaRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
+  });
+
+  // ---------- Arranque ----------
+  if (window.google && google.script && google.script.run) {
+    google.script.run.withSuccessHandler(iniciar).withFailureHandler(error).getFichas();
+  } else if (window.FICHAS_LOCAL) {
+    iniciar(window.FICHAS_LOCAL); // modo de prueba fuera de Apps Script
+  } else {
+    error('Abra esta página desde la URL de la aplicación web de Apps Script.');
+  }
+</script>
+</body>
+</html>
